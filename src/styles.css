@@ -39,3 +39,58 @@ h1, h2 {
         content: " ✧";
     }
 }
+
+.preference-setting p {
+    display: flex;
+    flex-direction: column;
+    margin-bottom: 10px;
+    gap: 5px;
+}
+
+input, select {
+    background-color: rgba(255, 255, 255, 0.14);
+    border: none;
+    padding: 3px 5px;
+    border-radius: 5px;
+    color: rgb(255, 255, 255);
+    font-weight: 200;
+    font-size: 0.9rem;
+}
+
+input:focus, select:focus {
+    outline: none;
+    box-shadow: 0 0 6px rgba(255, 255, 255, 0.429);
+}
+
+select {
+    /* Put this on the select and picker to be able to
+    style them */
+    appearance: base-select;
+}
+
+::picker(select) {
+    appearance: base-select;  
+    border: none;
+    color: white;
+    background-color: rgba(0, 0, 0, 0.207);
+    border-radius: 0 0 5px 5px;
+}
+
+select option {
+    padding: 5px 8px;
+    /* We can use gap, justify content properties because 
+    option already has display: flex by default */
+    gap: 10px;
+    justify-content: space-between;
+    border-bottom: 1px solid black;
+    font-size: 0.8rem;
+}
+
+option::checkmark {
+    order: 1;
+}
+
+select > option:last-of-type {
+    border: none;
+    border-radius: 0 0 5px 5px;
+}
