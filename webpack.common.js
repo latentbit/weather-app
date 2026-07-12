@@ -33,7 +33,7 @@ export default {
                 use: ['style-loader', 'css-loader'],
             },
             {
-                test: /\.svg/,
+                test: /\.(png|svg|jpg|jpeg)$/i,
                 type: 'asset/resource',
             },
         ],
