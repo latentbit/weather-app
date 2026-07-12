@@ -72,7 +72,7 @@ select {
     appearance: base-select;  
     border: none;
     color: white;
-    background-color: rgba(0, 0, 0, 0.207);
+    background-color: rgba(0, 0, 0, 0.467);
     border-radius: 0 0 5px 5px;
 }
 
@@ -93,4 +93,28 @@ option::checkmark {
 select > option:last-of-type {
     border: none;
     border-radius: 0 0 5px 5px;
+}
+
+button[type="submit"] {
+    display: block;
+    background-color: rgba(233, 224, 184, 0.718);
+    border: none;
+    color: rgb(20, 12, 88);
+    border-radius: 5px;
+    padding: 5px 14px;
+    margin: auto;
+    margin-top:  20px;
+    font-size: 0.9rem;
+    font-weight: 400;
+    letter-spacing: 1px;
+}
+
+button[type="submit"]::before {
+    content: "⌕ ";
+    font-size: 1rem;
+}
+
+button[type="submit"]:hover {
+    background-color: rgb(233, 224, 184);
+    box-shadow: 0 0 6px rgba(233, 224, 184, 0.59);
 }
