@@ -20,21 +20,24 @@ async function getWeatherData(location, tempUnit) {
 
 function processWeatherData(data) {
     if (data === null) return;
+    console.log(data)
 
     const current = data.currentConditions;
 
     const weatherData = {
-        resolvedAddress: data.resolvedAddress,
-        conditions: current.conditions,
-        humidity: current.humidity,
-        precipitation: current.precip,
-        precipprop: current.precipprob,
-        preciptype: current.preciptype,
+        location: data.resolvedAddress,
+        condition: current.conditions,
         temperature: current.temp,
+        feelslike: current.feelslike,
+        humidity: current.humidity,
         uvindex: current.uvindex,
+        precipitation: {
+            chance: current.precipprob,
+            type: current.preciptype,
+        },
     };
     
-    
+    console.log(weatherData)
     return weatherData;
 }
 
