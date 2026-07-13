@@ -118,3 +118,54 @@ button[type="submit"]:hover {
     background-color: rgb(233, 224, 184);
     box-shadow: 0 0 6px rgba(233, 224, 184, 0.59);
 }
+
+/* Weather display */ 
+
+.weather-info {
+    display: flex;
+    flex-direction: column;
+}
+
+.weather-display {
+    background-color: rgba(255, 255, 255, 0.155);
+    padding: 40px;
+    border-radius: 15px;
+    flex: 1;
+}
+
+.weather-display h3 {
+    font-size: clamp(1.4rem, 3vw, 2.5rem);
+    font-weight: 400;
+    letter-spacing: 2px;
+    border-left: 13px solid rgb(255, 255, 225);
+    padding-left: 20px;
+    margin-bottom: 20px;
+}
+
+.weather-display .weather-icon {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: clamp(17px, 2.7vw, 2.7rem);
+    margin-bottom: 20px;
+}
+
+.weather-icon img {
+    width: clamp(40px, 10%, 300px);
+    filter: invert(1);
+}
+
+.weather-icon .temp {
+    font-weight: 800;
+}
+
+.weather-icon .description {
+    margin-left: auto;
+    font-size: 1.3rem;
+    color: rgba(255, 255, 255, 0.452);
+}
+
+.weather-display ul {
+    margin-left: 20px;
+    font-size: 1.2rem;  
+}
