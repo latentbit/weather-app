@@ -3,12 +3,12 @@ import {
     getWeatherData,
     processWeatherData
 } from "./weather-info.js";
+import { renderDisplay } from "./weather-display.js";
 
 
+const form = document.querySelector("form");
 
-const searchButton = document.querySelector("button[type='submit']");
-
-searchButton.addEventListener('click', seeWeatherData);
+form.addEventListener('submit', seeWeatherData);
 
 async function seeWeatherData(e) {
     e.preventDefault();
@@ -16,10 +16,16 @@ async function seeWeatherData(e) {
     const locationInput = document.querySelector("#location").value;
     const tempUnitSelect = document.querySelector("#temp-unit").value;
 
+    if (locationInput === "" || tempUnitSelect === "") return;
+
     // Transform user input to something usable in an api
     const location = encodeURIComponent(locationInput);
-    const temp = (tempUnitSelect === "celsius") ? "metric" : "us";
 
-    let rawData = await getWeatherData(location, temp);
-    let transformedData = processWeatherData(rawData);
+    let rawData = await getWeatherData(location, tempUnitSelect);
+    let transformedData = processWeatherData(rawData, tempUnitSelect);
+
+
+    if ( rawData !== null ) {
+        renderDisplay(transformedData);
+    }
 }
