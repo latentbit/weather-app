@@ -44,9 +44,9 @@ export function renderDisplay(weatherData) {
 }
 
 function improveReadability(weatherObject) {
-    const tempUnit = (weatherObject.tempUnit === "celsius") ? " °C" : " °F";
+    const tempUnit = (weatherObject.tempUnit === "celsius") ? "°C" : "°F";
 
-    weatherObject.temperature = `Temperature: ${weatherObject.temperature}${tempUnit}`;
+    weatherObject.temperature = weatherObject.temperature + tempUnit;
     weatherObject.feelslike = `Feels like: ${weatherObject.feelslike}${tempUnit}`;
     weatherObject.humidity = `Humidity: ${weatherObject.humidity}%`;
     
