@@ -69,7 +69,6 @@ function improveReadability(weatherObject) {
             "Precipitation type: none" : 
             `Precipitation type: ${weatherObject.precipitation.type.join(", ")}`
 
-    console.log(weatherObject);
     return weatherObject;
 }
 

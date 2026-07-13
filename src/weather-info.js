@@ -21,7 +21,6 @@ async function getWeatherData(location, tempUnit) {
 
 function processWeatherData(data, temp) {
     if (data === null) return;
-    console.log(data)
 
     const current = data.currentConditions;
 
@@ -40,7 +39,6 @@ function processWeatherData(data, temp) {
         },
     };
     
-    console.log(weatherData)
     return weatherData;
 }
 
